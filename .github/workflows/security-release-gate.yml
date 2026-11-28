@@ -19,10 +19,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
-      CANDIDATE_VERSION: 0.10.6
+      CANDIDATE_VERSION: 0.10.7
       GO_VERSION: 1.27.4
       GO_LINUX_AMD64_SHA256: 7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840
-      TRIVY_IMAGE: aquasec/trivy:0.74.0@sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969
+      TRIVY_IMAGE: ghcr.io/aquasecurity/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
       TRIVY_CACHE: /tmp/pasturestack-webhook-automation-service-trivy-cache
       GOTOOLCHAIN: local
     steps:
@@ -124,8 +124,8 @@ jobs:
           mkdir -p "$TRIVY_CACHE"
           docker pull "$TRIVY_IMAGE"
           docker image inspect "$TRIVY_IMAGE" --format '{{range .RepoDigests}}{{println .}}{{end}}' |
-            grep -Fq 'aquasec/trivy@sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969'
-          test "$(docker run --rm "$TRIVY_IMAGE" --version)" = 'Version: 0.74.0'
+            grep -Fq 'ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb'
+          test "$(docker run --rm "$TRIVY_IMAGE" --version)" = 'Version: 0.76.2'
           source_tree=$(mktemp -d "${RUNNER_TEMP}/webhook-source.XXXXXX")
           artifact_tree=$(mktemp -d "${RUNNER_TEMP}/webhook-artifact.XXXXXX")
           git archive HEAD | tar -x -C "$source_tree"
