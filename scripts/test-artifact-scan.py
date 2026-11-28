@@ -23,4 +23,12 @@ class Coverage(unittest.TestCase):
   for field,value in [('Secrets',[{}]),('Vulnerabilities',[{'Severity':'HIGH'}])]:
    raw=copy.deepcopy(self.raw);raw['Results'][0][field]=value
    with self.assertRaises(ValueError):m.verify(raw,self.bom)
+ def test_exact_local_replace_has_named_sbom_component(self):
+  self.packages.append({'Name':'./third_party/go-rancher','Identifier':{'UID':'local'}})
+  self.bom['components'].append({'name':'./third_party/go-rancher','type':'library'})
+  self.assertTrue(m.verify(self.raw,self.bom)['accepted'])
+ def test_unknown_or_missing_local_replace_is_rejected(self):
+  for name in ('./third_party/go-rancher','./other'):
+   raw=copy.deepcopy(self.raw);raw['Results'][0]['Packages'].append({'Name':name})
+   with self.assertRaises(ValueError):m.verify(raw,self.bom)
 if __name__=='__main__':unittest.main()
