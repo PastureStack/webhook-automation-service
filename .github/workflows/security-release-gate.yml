@@ -135,17 +135,18 @@ jobs:
           run_scan() {
             local source=$1
             local destination=$2
+            local mode=${3:-fs}
             docker run --rm --network none \
               -v "$TRIVY_CACHE:/root/.cache/trivy" \
               -v "$source:/scan:ro" \
               -v "$PWD/evidence:/evidence" \
-              "$TRIVY_IMAGE" fs --cache-dir /root/.cache/trivy \
-              --skip-db-update --offline-scan --scanners vuln,secret \
+              "$TRIVY_IMAGE" "$mode" --cache-dir /root/.cache/trivy \
+              --skip-db-update --offline-scan --scanners vuln,secret --list-all-pkgs \
               --severity CRITICAL,HIGH --format json \
               --output "/evidence/${destination}" /scan
           }
           run_scan "$source_tree" source-security.json
-          run_scan "$artifact_tree" artifact-security.json
+          run_scan "$artifact_tree" artifact-security.json rootfs
           docker run --rm --network none \
             -v "$TRIVY_CACHE:/root/.cache/trivy" \
             -v "$source_tree:/scan:ro" \
@@ -157,7 +158,7 @@ jobs:
             -v "$TRIVY_CACHE:/root/.cache/trivy" \
             -v "$artifact_tree:/scan:ro" \
             -v "$PWD/evidence:/evidence" \
-            "$TRIVY_IMAGE" fs --cache-dir /root/.cache/trivy \
+            "$TRIVY_IMAGE" rootfs --cache-dir /root/.cache/trivy \
             --skip-db-update --offline-scan --format cyclonedx \
             --output /evidence/artifact-sbom.cdx.json /scan
           rm -rf -- "$source_tree" "$artifact_tree"
@@ -167,6 +168,8 @@ jobs:
         run: |
           set -euo pipefail
           cd "$GITHUB_WORKSPACE"
+          python3 -B scripts/test-artifact-scan.py
+          python3 -B scripts/check-artifact-scan.py evidence/artifact-security.json evidence/artifact-sbom.cdx.json > evidence/artifact-scan-coverage.json
           : > evidence/security-summary.txt
           for scope in source artifact; do
             report="evidence/${scope}-security.json"
