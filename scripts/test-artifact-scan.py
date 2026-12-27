@@ -3,7 +3,7 @@ from pathlib import Path
 s=importlib.util.spec_from_file_location('coverage',Path(__file__).with_name('check-artifact-scan.py'));m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
 class Coverage(unittest.TestCase):
  def setUp(self):
-  self.packages=[{'Name':name,'Version':version,'Identifier':{'PURL':'pkg:golang/'+name+'@'+version}} for name,version in [('stdlib','v1.27.4'),('one','v1'),('two','v2'),('three','v3')]]
+  self.packages=[{'Name':name,'Version':version,'Identifier':{'PURL':'pkg:golang/'+name+'@'+version}} for name,version in [('stdlib','v1.27.5'),('one','v1'),('two','v2'),('three','v3')]]
   self.raw={'SchemaVersion':2,'Results':[{'Type':'gobinary','Target':'webhook-automation-service','Packages':self.packages}]}
   self.bom={'bomFormat':'CycloneDX','components':[{'purl':p['Identifier']['PURL']} for p in self.packages]}
  def test_actual_compiled_inventory(self):self.assertTrue(m.verify(self.raw,self.bom)['accepted'])
