@@ -20,8 +20,8 @@ jobs:
     timeout-minutes: 90
     env:
       CANDIDATE_VERSION: 0.10.7
-      GO_VERSION: 1.27.4
-      GO_LINUX_AMD64_SHA256: 7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840
+      GO_VERSION: 1.27.5
+      GO_LINUX_AMD64_SHA256: 174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91
       TRIVY_IMAGE: ghcr.io/aquasecurity/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
       TRIVY_CACHE: /tmp/pasturestack-webhook-automation-service-trivy-cache
       GOTOOLCHAIN: local

@@ -2,7 +2,7 @@ module github.com/PastureStack/webhook-automation-service
 
 go 1.26.0
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 require (
 	github.com/go-viper/mapstructure/v2 v2.5.0
@@ -15,7 +15,7 @@ require (
 require (
 	github.com/gorilla/context v1.1.2 // indirect
 	github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4 // indirect
-	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 )
 
